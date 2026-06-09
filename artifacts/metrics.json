@@ -1,0 +1,476 @@
+{
+  "trained_at": "2026-06-09T08:32:17.950677+00:00",
+  "dataset": "cleaned_candidate.csv",
+  "feature_space": "Biological, chemical, interaction, and categorical descriptors",
+  "feature_count": 31,
+  "classical_model_count": 7,
+  "deep_learning_model_count": 0,
+  "best_model": "Logistic Regression",
+  "deployed_model": "Logistic Regression",
+  "selection_strategy": "Highest test balanced accuracy, then MCC and ROC-AUC",
+  "source_rows": 2604,
+  "dataset_rows": 1838,
+  "train_rows": 1441,
+  "test_rows": 397,
+  "unique_sequences": 494,
+  "antibiotics": 81,
+  "split_strategy": "GroupShuffleSplit by protein sequence",
+  "balancing_strategy": "Random minority oversampling on training partition only",
+  "training_rows_before_balancing": 1441,
+  "training_rows_after_balancing": 2034,
+  "balanced_training_class_counts": {
+    "susceptible": 1017,
+    "resistant": 1017
+  },
+  "train_class_counts": {
+    "susceptible": 1017,
+    "resistant": 424
+  },
+  "test_class_counts": {
+    "susceptible": 282,
+    "resistant": 115
+  },
+  "models": [
+    {
+      "name": "Logistic Regression",
+      "family": "Classical ML",
+      "train": {
+        "rows": 1441,
+        "class_0": 1017,
+        "class_1": 424,
+        "accuracy": 0.6447,
+        "balanced_accuracy": 0.6438,
+        "precision": 0.4304,
+        "recall": 0.6415,
+        "f1": 0.5152,
+        "roc_auc": 0.7109,
+        "mcc": 0.2641,
+        "confusion_matrix": [
+          [
+            657,
+            360
+          ],
+          [
+            152,
+            272
+          ]
+        ],
+        "tn": 657,
+        "fp": 360,
+        "fn": 152,
+        "tp": 272
+      },
+      "test": {
+        "rows": 397,
+        "class_0": 282,
+        "class_1": 115,
+        "accuracy": 0.6247,
+        "balanced_accuracy": 0.6045,
+        "precision": 0.3951,
+        "recall": 0.5565,
+        "f1": 0.4621,
+        "roc_auc": 0.6288,
+        "mcc": 0.1929,
+        "confusion_matrix": [
+          [
+            184,
+            98
+          ],
+          [
+            51,
+            64
+          ]
+        ],
+        "tn": 184,
+        "fp": 98,
+        "fn": 51,
+        "tp": 64
+      },
+      "accuracy": 0.6247,
+      "balanced_accuracy": 0.6045,
+      "precision": 0.3951,
+      "recall": 0.5565,
+      "f1": 0.4621,
+      "roc_auc": 0.6288,
+      "mcc": 0.1929
+    },
+    {
+      "name": "Extra Trees",
+      "family": "Classical ML",
+      "train": {
+        "rows": 1441,
+        "class_0": 1017,
+        "class_1": 424,
+        "accuracy": 0.966,
+        "balanced_accuracy": 0.956,
+        "precision": 0.9518,
+        "recall": 0.9316,
+        "f1": 0.9416,
+        "roc_auc": 0.9942,
+        "mcc": 0.9177,
+        "confusion_matrix": [
+          [
+            997,
+            20
+          ],
+          [
+            29,
+            395
+          ]
+        ],
+        "tn": 997,
+        "fp": 20,
+        "fn": 29,
+        "tp": 395
+      },
+      "test": {
+        "rows": 397,
+        "class_0": 282,
+        "class_1": 115,
+        "accuracy": 0.6877,
+        "balanced_accuracy": 0.5973,
+        "precision": 0.4536,
+        "recall": 0.3826,
+        "f1": 0.4151,
+        "roc_auc": 0.6564,
+        "mcc": 0.2055,
+        "confusion_matrix": [
+          [
+            229,
+            53
+          ],
+          [
+            71,
+            44
+          ]
+        ],
+        "tn": 229,
+        "fp": 53,
+        "fn": 71,
+        "tp": 44
+      },
+      "accuracy": 0.6877,
+      "balanced_accuracy": 0.5973,
+      "precision": 0.4536,
+      "recall": 0.3826,
+      "f1": 0.4151,
+      "roc_auc": 0.6564,
+      "mcc": 0.2055
+    },
+    {
+      "name": "K-Nearest Neighbors",
+      "family": "Classical ML",
+      "train": {
+        "rows": 1441,
+        "class_0": 1017,
+        "class_1": 424,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "mcc": 1.0,
+        "confusion_matrix": [
+          [
+            1017,
+            0
+          ],
+          [
+            0,
+            424
+          ]
+        ],
+        "tn": 1017,
+        "fp": 0,
+        "fn": 0,
+        "tp": 424
+      },
+      "test": {
+        "rows": 397,
+        "class_0": 282,
+        "class_1": 115,
+        "accuracy": 0.5819,
+        "balanced_accuracy": 0.5795,
+        "precision": 0.3607,
+        "recall": 0.5739,
+        "f1": 0.443,
+        "roc_auc": 0.6105,
+        "mcc": 0.1447,
+        "confusion_matrix": [
+          [
+            165,
+            117
+          ],
+          [
+            49,
+            66
+          ]
+        ],
+        "tn": 165,
+        "fp": 117,
+        "fn": 49,
+        "tp": 66
+      },
+      "accuracy": 0.5819,
+      "balanced_accuracy": 0.5795,
+      "precision": 0.3607,
+      "recall": 0.5739,
+      "f1": 0.443,
+      "roc_auc": 0.6105,
+      "mcc": 0.1447
+    },
+    {
+      "name": "Support Vector Machine",
+      "family": "Classical ML",
+      "train": {
+        "rows": 1441,
+        "class_0": 1017,
+        "class_1": 424,
+        "accuracy": 0.7342,
+        "balanced_accuracy": 0.7189,
+        "precision": 0.5382,
+        "recall": 0.6816,
+        "f1": 0.6015,
+        "roc_auc": 0.8058,
+        "mcc": 0.4126,
+        "confusion_matrix": [
+          [
+            769,
+            248
+          ],
+          [
+            135,
+            289
+          ]
+        ],
+        "tn": 769,
+        "fp": 248,
+        "fn": 135,
+        "tp": 289
+      },
+      "test": {
+        "rows": 397,
+        "class_0": 282,
+        "class_1": 115,
+        "accuracy": 0.6322,
+        "balanced_accuracy": 0.5789,
+        "precision": 0.3852,
+        "recall": 0.4522,
+        "f1": 0.416,
+        "roc_auc": 0.6249,
+        "mcc": 0.1511,
+        "confusion_matrix": [
+          [
+            199,
+            83
+          ],
+          [
+            63,
+            52
+          ]
+        ],
+        "tn": 199,
+        "fp": 83,
+        "fn": 63,
+        "tp": 52
+      },
+      "accuracy": 0.6322,
+      "balanced_accuracy": 0.5789,
+      "precision": 0.3852,
+      "recall": 0.4522,
+      "f1": 0.416,
+      "roc_auc": 0.6249,
+      "mcc": 0.1511
+    },
+    {
+      "name": "Gradient Boosting",
+      "family": "Classical ML",
+      "train": {
+        "rows": 1441,
+        "class_0": 1017,
+        "class_1": 424,
+        "accuracy": 0.8494,
+        "balanced_accuracy": 0.8411,
+        "precision": 0.7117,
+        "recall": 0.8208,
+        "f1": 0.7623,
+        "roc_auc": 0.9216,
+        "mcc": 0.6565,
+        "confusion_matrix": [
+          [
+            876,
+            141
+          ],
+          [
+            76,
+            348
+          ]
+        ],
+        "tn": 876,
+        "fp": 141,
+        "fn": 76,
+        "tp": 348
+      },
+      "test": {
+        "rows": 397,
+        "class_0": 282,
+        "class_1": 115,
+        "accuracy": 0.6373,
+        "balanced_accuracy": 0.5567,
+        "precision": 0.3717,
+        "recall": 0.3652,
+        "f1": 0.3684,
+        "roc_auc": 0.6025,
+        "mcc": 0.114,
+        "confusion_matrix": [
+          [
+            211,
+            71
+          ],
+          [
+            73,
+            42
+          ]
+        ],
+        "tn": 211,
+        "fp": 71,
+        "fn": 73,
+        "tp": 42
+      },
+      "accuracy": 0.6373,
+      "balanced_accuracy": 0.5567,
+      "precision": 0.3717,
+      "recall": 0.3652,
+      "f1": 0.3684,
+      "roc_auc": 0.6025,
+      "mcc": 0.114
+    },
+    {
+      "name": "Gaussian Naive Bayes",
+      "family": "Classical ML",
+      "train": {
+        "rows": 1441,
+        "class_0": 1017,
+        "class_1": 424,
+        "accuracy": 0.3949,
+        "balanced_accuracy": 0.5644,
+        "precision": 0.3245,
+        "recall": 0.9764,
+        "f1": 0.4871,
+        "roc_auc": 0.5683,
+        "mcc": 0.1844,
+        "confusion_matrix": [
+          [
+            155,
+            862
+          ],
+          [
+            10,
+            414
+          ]
+        ],
+        "tn": 155,
+        "fp": 862,
+        "fn": 10,
+        "tp": 414
+      },
+      "test": {
+        "rows": 397,
+        "class_0": 282,
+        "class_1": 115,
+        "accuracy": 0.3804,
+        "balanced_accuracy": 0.5561,
+        "precision": 0.3155,
+        "recall": 0.9739,
+        "f1": 0.4766,
+        "roc_auc": 0.5617,
+        "mcc": 0.1655,
+        "confusion_matrix": [
+          [
+            39,
+            243
+          ],
+          [
+            3,
+            112
+          ]
+        ],
+        "tn": 39,
+        "fp": 243,
+        "fn": 3,
+        "tp": 112
+      },
+      "accuracy": 0.3804,
+      "balanced_accuracy": 0.5561,
+      "precision": 0.3155,
+      "recall": 0.9739,
+      "f1": 0.4766,
+      "roc_auc": 0.5617,
+      "mcc": 0.1655
+    },
+    {
+      "name": "Random Forest",
+      "family": "Classical ML",
+      "train": {
+        "rows": 1441,
+        "class_0": 1017,
+        "class_1": 424,
+        "accuracy": 0.9958,
+        "balanced_accuracy": 0.9943,
+        "precision": 0.9953,
+        "recall": 0.9906,
+        "f1": 0.9929,
+        "roc_auc": 0.9999,
+        "mcc": 0.99,
+        "confusion_matrix": [
+          [
+            1015,
+            2
+          ],
+          [
+            4,
+            420
+          ]
+        ],
+        "tn": 1015,
+        "fp": 2,
+        "fn": 4,
+        "tp": 420
+      },
+      "test": {
+        "rows": 397,
+        "class_0": 282,
+        "class_1": 115,
+        "accuracy": 0.6751,
+        "balanced_accuracy": 0.5395,
+        "precision": 0.3906,
+        "recall": 0.2174,
+        "f1": 0.2793,
+        "roc_auc": 0.6006,
+        "mcc": 0.0976,
+        "confusion_matrix": [
+          [
+            243,
+            39
+          ],
+          [
+            90,
+            25
+          ]
+        ],
+        "tn": 243,
+        "fp": 39,
+        "fn": 90,
+        "tp": 25
+      },
+      "accuracy": 0.6751,
+      "balanced_accuracy": 0.5395,
+      "precision": 0.3906,
+      "recall": 0.2174,
+      "f1": 0.2793,
+      "roc_auc": 0.6006,
+      "mcc": 0.0976
+    }
+  ]
+}

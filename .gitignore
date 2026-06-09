@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+outputs/
+data/embedding_dataset.joblib
+data/audit/*.json
+data/audit/review_rows.csv
+data/audit/antibiotic_summary.csv
+data/audit/alias_summary.csv
+data/audit/conflicting_pairs.csv
+artifacts/deep_model.pt
+artifacts/embedding_model.joblib
+artifacts/embedding_lookup.joblib
+berk_embeddings_output.xlsx
+.DS_Store
+

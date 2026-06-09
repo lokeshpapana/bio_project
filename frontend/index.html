@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Antibiotic resistance prediction from protein sequence and antibiotic chemistry.">
+  <title>AResistAI | Resistance Intelligence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="AResistAI home">
+      <span class="brand-mark">AR</span>
+      <span>AResist<span>AI</span></span>
+    </a>
+    <nav>
+      <a href="#predict">Predict</a>
+      <a href="#models">Models</a>
+      <a href="#about">Method</a>
+    </nav>
+    <span class="status" id="api-status"><i></i> Connecting</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Sequence-informed decision support</p>
+        <h1>See resistance signals <em>before</em> they become blind spots.</h1>
+        <p class="hero-text">
+          A machine-learning workspace for exploring antibiotic resistance from
+          protein composition, drug chemistry, and their interactions.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#predict">Run a prediction</a>
+          <a class="button ghost" href="#models">View model evidence</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orb">
+          <div class="orbit orbit-a"><span></span></div>
+          <div class="orbit orbit-b"><span></span></div>
+          <div class="orb-core">A<span>R</span></div>
+        </div>
+        <div class="float-card card-a">
+          <small>Training set</small>
+          <strong id="hero-rows">--</strong>
+          <span>embedding observations</span>
+        </div>
+        <div class="float-card card-b">
+          <small>Coverage</small>
+          <strong id="hero-drugs">--</strong>
+          <span>antibiotics</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Dataset overview">
+      <article><strong id="stat-sequences">--</strong><span>Unique protein sequences</span></article>
+      <article><strong id="stat-model">--</strong><span>Selected classifier</span></article>
+      <article><strong id="stat-auc">--</strong><span>Held-out ROC-AUC</span></article>
+      <article><strong>Grouped</strong><span>Leakage-aware evaluation</span></article>
+    </section>
+
+    <section class="predict-section" id="predict">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Prediction lab</p>
+          <h2>Test a protein–drug pair.</h2>
+        </div>
+        <p>Paste a valid amino-acid sequence, choose an antibiotic, and inspect the deep model's resistance probability.</p>
+      </div>
+
+      <div class="workspace">
+        <form class="predict-form" id="predict-form">
+          <div class="field-heading">
+            <label for="sequence">Protein sequence</label>
+            <button type="button" class="text-button" id="sample-button">Use sample</button>
+          </div>
+          <textarea id="sequence" name="sequence" rows="10" spellcheck="false"
+            placeholder="Paste amino-acid sequence using uppercase amino-acid letters; X/U/O are accepted for unknown or special residues"
+            required></textarea>
+          <div class="sequence-meta">
+            <span id="sequence-count">0 residues</span>
+            <span id="sequence-valid">Waiting for sequence</span>
+          </div>
+
+          <label for="antibiotic">Antibiotic</label>
+          <div class="select-wrap">
+            <select id="antibiotic" name="antibiotic" required>
+              <option value="">Loading antibiotic catalog...</option>
+            </select>
+          </div>
+          <div class="drug-detail" id="drug-detail">
+            Select an antibiotic to see its class and mechanism.
+          </div>
+
+          <button class="button primary submit-button" type="submit" id="submit-button">
+            <span>Analyze resistance</span>
+            <b>→</b>
+          </button>
+          <p class="form-error" id="form-error" role="alert"></p>
+        </form>
+
+        <aside class="result-panel" id="result-panel">
+          <div class="result-empty" id="result-empty">
+            <div class="scan-icon"><span></span></div>
+            <h3>Ready to analyze</h3>
+            <p>Your prediction, confidence, and supporting context will appear here.</p>
+          </div>
+          <div class="result-content hidden" id="result-content">
+            <p class="eyebrow">Model result</p>
+            <div class="result-label" id="result-label">--</div>
+            <p id="result-summary"></p>
+            <div class="gauge">
+              <div class="gauge-track"><span id="gauge-fill"></span></div>
+              <div class="gauge-labels"><span>Susceptible</span><span>Resistant</span></div>
+            </div>
+            <div class="result-grid">
+              <div><small>Resistance probability</small><strong id="result-probability">--</strong></div>
+              <div><small>Model confidence</small><strong id="result-confidence">--</strong></div>
+              <div><small>Sequence length</small><strong id="result-length">--</strong></div>
+              <div><small>Classifier</small><strong id="result-model">--</strong></div>
+            </div>
+            <p class="disclaimer">Research support only. This output is not a clinical diagnosis or susceptibility test.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="models-section" id="models">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Model evidence</p>
+          <h2>Compared, not cherry-picked.</h2>
+        </div>
+        <p>Each classifier was evaluated on protein sequences excluded from training.</p>
+      </div>
+      <div class="model-table-wrap">
+        <table>
+          <thead>
+            <tr><th>Model</th><th>Accuracy</th><th>Balanced Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>MCC</th></tr>
+          </thead>
+          <tbody id="model-table"></tbody>
+        </table>
+      </div>
+      <div class="model-evaluations" id="model-evaluations"></div>
+    </section>
+
+    <section class="method-section" id="about">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Biological composition meets drug chemistry.</h2>
+      </div>
+      <div class="method-grid">
+        <article><span>01</span><h3>Protein descriptors</h3><p>Length, residue groups, charge balance, hydrophobicity, and sequence entropy are calculated directly.</p></article>
+        <article><span>02</span><h3>Drug chemistry</h3><p>Molecular weight, LogP, TPSA, donors, acceptors, atoms, rings, and antibiotic class provide drug context.</p></article>
+        <article><span>03</span><h3>Interaction features</h3><p>Protein and drug descriptors are multiplied to represent biologically relevant pairwise behavior.</p></article>
+        <article><span>04</span><h3>Grouped evaluation</h3><p>Seven classifiers are tested on protein sequences excluded entirely from model training.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand"><span class="brand-mark">AR</span><span>AResistAI</span></div>
+    <p>Antibiotic resistance exploration platform · Built from the included project dataset</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
